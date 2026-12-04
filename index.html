@@ -273,6 +273,12 @@ table{font-size:13px}th,td{padding:5px 3px}
 .dhd b{font-size:56px}
 }
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.ofv{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:color-mix(in srgb,#2a0f16 30%,transparent);opacity:0;transition:opacity .25s;pointer-events:none}.ofv.on{opacity:1;pointer-events:auto}
+.ofc{background:light-dark(#fffaf6,#24161a);border:1px solid var(--line);border-radius:28px;padding:26px 38px 22px;text-align:center;box-shadow:0 20px 60px rgba(60,10,25,.3);transform:scale(.7);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}.ofv.on .ofc{transform:scale(1)}
+.ofc svg{width:84px;height:100px;transform-origin:50% 90%;animation:ofl .9s ease-in-out infinite alternate}.ofc .n{font-family:'Cormorant Garamond',serif;font-size:64px;line-height:1;color:#7b1d2e;font-weight:600;margin-top:-6px}.ofc .n.pop{animation:ofp .5s .35s both}.ofc .t{font-family:Poppins,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7b1d2e;margin-top:14px}.ofc .h{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:light-dark(#8a5a64,#d9b3bb);margin-top:8px}
+@keyframes ofl{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.07,1.12) rotate(3deg)}}@keyframes ofp{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.ofc svg,.ofc .n.pop{animation:none}.ofc{transition:none}}
+
 .cs{border:1px solid var(--line);border-radius:14px;margin-top:14px;overflow:hidden;background:var(--card)}
 .csh{display:grid;grid-template-columns:1fr auto 24px;align-items:center;gap:4px 10px;width:100%;background:var(--rose);border:0;padding:10px 14px;cursor:pointer;color:var(--wine);text-align:left;font:inherit;position:relative}
 .csh span{font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
@@ -553,9 +559,17 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
  if(a==='add'){const d=doc(k),arr=gp(d,p)||[];arr.push(JSON.parse(v));sp(d,p,arr);save(k);render();return}
  if(a==='del'){const d=doc(k),arr=gp(d,p)||[];arr.splice(+i,1);sp(d,p,arr);save(k);render();return}
  if(a==='set'){let x=v;if(/^\d+$/.test(v))x=+v;sp(doc(k),p,x);save(k);render();return}
- if(a==='tog'){const d=doc(k);sp(d,p,!gp(d,p));save(k);render();return}
+ if(a==='tog'){const d=doc(k);const nv=!gp(d,p);sp(d,p,nv);save(k);render();const mh=nv&&/^m-\d{4}-\d\d$/.test(k)&&/^dias\.d(\d\d)\.hab\.(\d+)$/.exec(p);if(mh&&k===mk(new Date())&&+mh[1]===new Date().getDate())ofensiva(+mh[2]);return}
  if(a==='delvis'){const G=doc('geral'),id=(G.vis||[])[+i];G.vis.splice(+i,1);save('geral');if(id){S['vis-'+id]={_t:Date.now()};lsSet('vis-'+id,null);if(DB)DB.doc(P('vis-'+id)).delete().catch(()=>{})}render();return}
 });
+/* ---------- ofensiva ---------- */
+function ofensiva(i){const H=habs(doc('geral')),h=H[i];if(!h||String(h.f)[0]==='l')return;
+ const feito=d=>{const M=doc(mk(d)),x=M.dias&&M.dias['d'+p2(d.getDate())];return !!(x&&x.hab&&H.some((g,j)=>String(g.f)[0]!=='l'&&x.hab[j]))};
+ let n=0;const d=new Date();d.setHours(12);while(n<800&&feito(d)){n++;d.setDate(d.getDate()-1)}
+ const t=new Date(),x=(doc(mk(t)).dias||{})['d'+p2(t.getDate())]||{},we=t.getDay()%6===0,pend=H.filter((g,j)=>g.f==='d'||(g.f==='fds'&&we)).some((g,j)=>!(x.hab||{})[H.indexOf(g)]);
+ let o=document.getElementById('ofv');if(!o){o=document.createElement('div');o.id='ofv';o.className='ofv';o.addEventListener('click',()=>o.classList.remove('on'));document.body.appendChild(o)}
+ o.innerHTML=`<div class="ofc" role="status"><svg viewBox="0 0 92 110" aria-hidden="true"><defs><linearGradient id="ofg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7b1d2e"/><stop offset=".6" stop-color="#c4577a"/><stop offset="1" stop-color="#e8a0b4"/></linearGradient></defs><path d="M46 4c4 18 18 26 26 40 6 10 8 18 8 26a34 34 0 0 1-68 0c0-14 7-24 14-30 0 8 4 14 9 16-2-18 4-38 11-52z" fill="url(#ofg)"/><path d="M46 52c4 10 16 16 16 30a16 16 0 0 1-32 0c0-9 6-14 9-18 1 5 3 8 6 9-1-8 0-15 1-21z" fill="#f3d9a4"/></svg><div class="n pop">${n}</div><div class="t">${n===1?'dia de ofensiva':'dias de ofensiva'}</div><div class="h">${pend?'✓ '+esc(hn(h)):'todos os hábitos de hoje feitos ♥'}</div></div>`;
+ void o.offsetWidth;o.classList.add('on');clearTimeout(o._t);o._t=setTimeout(()=>o.classList.remove('on'),2400)}
 function upload(files){const G=doc('geral');[...files].forEach(f=>{const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);S['vis-'+id]={img:c.toDataURL('image/jpeg',.78),cap:''};save('vis-'+id);G.vis=G.vis||[];G.vis.push(id);save('geral');render()};im.src=url})}
 
 function foto(f){if(!f)return;const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{const z=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=480;c.getContext('2d').drawImage(im,(im.width-z)/2,(im.height-z)/2,z,z,0,0,480,480);URL.revokeObjectURL(url);S.foto={img:c.toDataURL('image/jpeg',.82)};save('foto');render()};im.src=url}
