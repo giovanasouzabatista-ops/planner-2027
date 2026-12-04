@@ -307,7 +307,7 @@ table{font-size:13px}th,td{padding:5px 3px}
 .capa.lg{cursor:default}
 .capa .lf{display:none}
 .capa.lg .lf{display:grid;width:100%;gap:4px;text-align:center;position:relative}
-.capa.lg .cb{flex:none;width:auto;height:30%;margin:2% 0 1%}
+.capa.lg .cb{flex:0 1 30%;width:auto;height:auto;min-height:48px;margin:2% 0 1%}
 .capa.lg .cn{font-size:max(30px,calc(var(--w)*.13))}
 .capa.lg .pg{padding:calc(var(--w)*.13) calc(var(--w)*.14) calc(var(--w)*.1)}
 .capa.lg .ct{visibility:hidden}
@@ -322,6 +322,7 @@ table{font-size:13px}th,td{padding:5px 3px}
 .lf .pri:hover,.lf .pri:focus-visible{background:#f6e7e2;color:#7b1d2e;outline:0}
 .lf .lk{border:0;font-size:11px;white-space:nowrap;opacity:.8;text-decoration:underline;min-height:32px}
 .lf .msg{min-height:16px;font-size:13px;color:#ffd9d4}
+.sairp{text-align:center;margin-top:28px}@media(min-width:821px){.sairp{display:none}}@media(max-width:820px){#sair{display:none}}
 .sair{background:none;border:0;color:inherit;opacity:.75;text-decoration:underline;cursor:pointer;font:inherit;font-size:12px;padding:4px 0;text-align:left}
 </style>
 </head>
@@ -543,7 +544,7 @@ function vPerfil(){const G=doc('geral'),p=G.perfil||{},f=[['tel','Telefone','tel
  </div>`}
 
 /* ---------- render ---------- */
-const R={desafio:vDes,semana:vSemana,dia:vDia,mes:vMes,financeiro:vFin,leituras:vLeit,faculdade:vFac,conteudos:vCont,metas:vMetas,vision:vVision,perfil:vPerfil};
+const R={desafio:vDes,semana:vSemana,dia:vDia,mes:vMes,financeiro:vFin,leituras:vLeit,faculdade:vFac,conteudos:vCont,metas:vMetas,vision:vVision,perfil:()=>vPerfil()+(UID?'<p class="sairp"><button class="sair" type="button" onclick="document.getElementById(&quot;sair&quot;).click()">Sair desta conta</button></p>':'')};
 function render(){const a=document.activeElement,fb=a&&a.dataset&&(a.dataset.b||a.dataset.add),ss=a&&a.selectionStart;
  document.getElementById('nav').innerHTML=VIEWS.map(([v,n])=>`<button class="${v===view?'on':''}" data-a="go" data-v="${v}">${n}</button>`).join('');
  const nm=(doc('geral').perfil||{}).nome;document.getElementById('nm').textContent=nm||'Giovana';document.getElementById('capaNome').textContent=nm||'Giovana';
