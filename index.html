@@ -633,7 +633,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
  if(a==='add'){const d=doc(k),arr=gp(d,p)||[];arr.push(JSON.parse(v));sp(d,p,arr);save(k);render();return}
  if(a==='del'){const d=doc(k),arr=gp(d,p)||[];arr.splice(+i,1);sp(d,p,arr);save(k);render();return}
  if(a==='set'){let x=v;if(/^\d+$/.test(v))x=+v;sp(doc(k),p,x);save(k);render();return}
- if(a==='tog'){const d=doc(k);const nv=!gp(d,p);sp(d,p,nv);save(k);render();const mh=nv&&/^m-\d{4}-\d\d$/.test(k)&&/^dias\.d(\d\d)\.hab\.(\d+)$/.exec(p);if(mh){const[,Y,Mo]=k.split('-'),dt=new Date(+Y,+Mo-1,+mh[1],12);if(dt<=new Date())ofensiva(+mh[2],dt)}return}
+ if(a==='tog'){const d=doc(k);const nv=!gp(d,p);sp(d,p,nv);save(k);render();const mh=nv&&/^m-\d{4}-\d\d$/.test(k)&&/^dias\.d(\d\d)\.hab\.(\d+)$/.exec(p);if(mh){const[,Y,Mo]=k.split('-'),dt=new Date(+Y,+Mo-1,+mh[1],12);const fim=new Date();fim.setHours(23,59,59);if(dt<=fim)ofensiva(+mh[2],dt)}return}
  if(a==='delvis'){const G=doc('geral'),id=(G.vis||[])[+i];G.vis.splice(+i,1);save('geral');if(id){S['vis-'+id]={_t:Date.now()};lsSet('vis-'+id,null);if(DB)DB.doc(P('vis-'+id)).delete().catch(()=>{})}render();return}
 });
 /* ---------- ofensiva ---------- */
