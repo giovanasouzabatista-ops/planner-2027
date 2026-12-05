@@ -480,10 +480,7 @@ function vSemana(){const mon=monday(cur),ds=[...Array(7)].map((_,i)=>addD(mon,i)
  <div class="mets"><div class="met"><b>${ok}/${tot}</b><span>tarefas concluídas</span><div class="bar"><i style="width:${pc}%"></i></div></div>
  <div class="met"><b>${pc}%</b><span>da semana completa</span></div><div class="met"><b>${pl}</b><span>${pl===1?'plantão':'plantões'} na semana</span></div></div>
  <div class="wk"><div class="days">${ds.map(d=>{const h=hol(d);return `<div class="dc${iso(d)===hoje?' today':''}"><button class="dh" data-a="dia" data-v="${iso(d)}"><span>${WD3[(d.getDay()+6)%7]}</span><b>${d.getDate()}</b></button>${h?`<div class="hol">${esc(h)}</div>`:''}${bday(d)?'<div class="hol"><span class="heart">♥</span> meu aniversário</div>':''}${tasks(d)}</div>`}).join('')}</div>
- <aside><div>${sec('Tempo por área')}${AREAS.map(a=>{const v=tot?Math.round((ar[a.id]||0)/tot*100):0;return `<div class="ar"><span>${a.n}</span><div class="bar"><i style="width:${v}%;background:${a.c}"></i></div><span class="num">${v}%</span></div>`}).join('')}</div>
- <div>${sec('Check-in da semana')}<span class="lab" style="margin-top:0">Como estou</span><div class="hum">${[1,2,3,4,5].map(n=>`<button class="dot${(W.hum||0)>=n?' on':''}" data-a="set" data-k="${wk}" data-p="hum" data-v="${W.hum===n?0:n}" aria-label="Nota ${n}"></button>`).join('')}</div>
- ${TA(wk,'sent',W.sent,'Como me senti essa semana…','style="min-height:70px"')}<span class="lab">O que funcionou bem?</span>${I(wk,'bom',W.bom,'','class="ln"')}<span class="lab">O que quero fazer diferente?</span>${I(wk,'dif',W.dif,'','class="ln"')}<span class="lab">Qual vitória quero reconhecer?</span>${I(wk,'vit',W.vit,'','class="ln"')}
- <span class="lab">Notas</span>${TA(wk,'notas',W.notas,'lembretes soltos da semana','style="min-height:70px"')}</div></aside></div>`}
+ <aside><div>${sec('Tempo por área')}${AREAS.map(a=>{const v=tot?Math.round((ar[a.id]||0)/tot*100):0;return `<div class="ar"><span>${a.n}</span><div class="bar"><i style="width:${v}%;background:${a.c}"></i></div><span class="num">${v}%</span></div>`}).join('')}</div></aside></div>`}
 
 /* ---------- dia ---------- */
 function vDia(){const d=cur,k=mk(d),D=day(d),G=doc('geral'),H=habs(G),h=hol(d),now=new Date(),isT=iso(d)===iso(now),nm=now.getHours()*60+now.getMinutes();const slots=[];for(let m=420;m<=1260;m+=30)slots.push(m);
