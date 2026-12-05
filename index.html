@@ -637,7 +637,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
  if(a==='delvis'){const G=doc('geral'),id=(G.vis||[])[+i];G.vis.splice(+i,1);save('geral');if(id){S['vis-'+id]={_t:Date.now()};lsSet('vis-'+id,null);if(DB)DB.doc(P('vis-'+id)).delete().catch(()=>{})}render();return}
 });
 /* ---------- ofensiva ---------- */
-function ofReq(H,d){const we=d.getDay()%6===0;return H.map((g,j)=>j).filter(j=>H[j].f==='d'||(H[j].f==='fds'&&we))}
+function ofReq(H,d){const we=d.getDay()%6===0;return H.map((g,j)=>j).filter(j=>String(H[j].f)[0]!=='l'&&(H[j].f!=='fds'||we))}
 function ofDia(H,d){const R=ofReq(H,d),x=((doc(mk(d)).dias||{})['d'+p2(d.getDate())]||{}).hab||{};return R.length>0&&R.every(j=>x[j])}
 function ofensiva(i,dia){const H=habs(doc('geral')),t=new Date(dia||Date.now());t.setHours(12);if(!ofReq(H,t).includes(i)||!ofDia(H,t))return;
  let n=0;const d=new Date();d.setHours(12);if(!ofDia(H,d))d.setDate(d.getDate()-1);while(n<800&&ofDia(H,d)){n++;d.setDate(d.getDate()-1)}
